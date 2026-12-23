@@ -1,0 +1,6 @@
+{
+  "name": "Personal Video Stream",
+  "description": "Ultra-lightweight dark-themed personal video streaming website for old Linux Smart TV and mobile browsers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "AllowedOrigins": [
+      "https://YOUR-SITE.netlify.app",
+      "http://localhost:3000"
+    ],
+    "AllowedMethods": [
+      "GET",
+      "HEAD",
+      "PUT"
+    ],
+    "AllowedHeaders": [
+      "Content-Type",
+      "Range"
+    ],
+    "ExposeHeaders": [
+      "ETag",
+      "Content-Range",
+      "Accept-Ranges",
+      "Content-Length"
+    ],
+    "MaxAgeSeconds": 3600
+  }
+]

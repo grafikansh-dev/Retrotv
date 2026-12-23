@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Video Stream</title>
+    <meta name="description" content="Ultra-lightweight dark-themed personal video streaming website for old Linux Smart TV and mobile browsers." />
+    <meta property="og:title" content="Personal Video Stream" />
+    <meta property="og:description" content="Ultra-lightweight dark-themed personal video streaming website for old Linux Smart TV and mobile browsers." />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="list-view" class="page">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <h1 class="page-title">Videos</h1>
+        </div>
+        <div class="top-bar-right">
+          <button type="button" id="upload-btn" class="btn btn-primary">Upload</button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <p id="list-status" class="status-text" role="status" aria-live="polite">Loading...</p>
+        <ul id="video-list" class="video-list" aria-label="Uploaded videos"></ul>
+      </main>
+    </div>
+
+    <div id="password-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="password-title">
+      <div class="modal-box">
+        <h2 id="password-title" class="modal-title">Upload Password</h2>
+        <form id="password-form" novalidate>
+          <label for="password-input" class="field-label">Password</label>
+          <input
+            type="password"
+            id="password-input"
+            class="text-input"
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            required
+          />
+          <p id="password-error" class="error-text hidden" role="alert"></p>
+          <div class="modal-actions">
+            <button type="submit" id="password-submit-btn" class="btn btn-primary">Continue</button>
+            <button type="button" id="password-cancel-btn" class="btn btn-secondary">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="upload-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="upload-title">
+      <div class="modal-box">
+        <h2 id="upload-title" class="modal-title">Upload Video</h2>
+
+        <div id="file-picker-area" class="picker-area">
+          <input
+            type="file"
+            id="file-input"
+            class="file-input-hidden"
+            accept=".mp4,.mkv,video/mp4,video/x-matroska,video/*"
+          />
+          <button type="button" id="select-file-btn" class="btn btn-primary btn-block">Select MP4 or MKV</button>
+        </div>
+
+        <div id="upload-info" class="upload-info hidden">
+          <p id="upload-filename" class="upload-filename"></p>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <div class="upload-metrics">
+            <span id="upload-percent" class="metric">0%</span>
+            <span id="upload-speed" class="metric"></span>
+            <span id="upload-eta" class="metric"></span>
+          </div>
+          <p id="upload-status" class="upload-status" role="status" aria-live="polite"></p>
+          <p id="upload-notice" class="upload-notice hidden">Keep this browser open until the upload finishes.</p>
+        </div>
+
+        <p id="upload-error" class="error-text hidden" role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="button" id="pause-resume-btn" class="btn btn-primary hidden">Pause</button>
+          <button type="button" id="upload-cancel-btn" class="btn btn-secondary">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="player-view" class="player-view hidden" tabindex="-1" aria-label="Video player">
+      <video
+        id="video-el"
+        class="video-el"
+        preload="metadata"
+        playsinline
+        webkit-playsinline
+        x-webkit-airplay="deny"
+        disablePictureInPicture
+        controlsList="nodownload noplaybackrate noremoteplayback"
+      ></video>
+
+      <div id="seek-badge" class="seek-badge hidden" role="status" aria-live="polite"></div>
+
+      <div id="player-message" class="player-message hidden" role="status" aria-live="polite"></div>
+
+      <div id="player-controls" class="player-controls">
+        <div class="player-top">
+          <div class="player-top-left">
+            <button type="button" id="back-btn" class="btn btn-secondary player-back-btn">Back</button>
+          </div>
+          <div id="player-title" class="player-title"></div>
+        </div>
+
+        <div class="player-bottom">
+          <div class="seek-row">
+            <span id="current-time" class="time-label">00:00</span>
+            <div class="seek-wrap">
+              <input
+                type="range"
+                id="seek-bar"
+                class="seek-bar"
+                min="0"
+                max="1000"
+                value="0"
+                step="1"
+                aria-label="Seek video"
+              />
+            </div>
+            <span id="duration-time" class="time-label time-label-right">00:00</span>
+          </div>
+
+          <div class="controls-row">
+            <button type="button" id="play-pause-btn" class="btn btn-control" aria-label="Play">Play</button>
+            <button type="button" id="skip-back-btn" class="btn btn-control" aria-label="Skip backward 10 seconds">-10s</button>
+            <button type="button" id="skip-fwd-btn" class="btn btn-control" aria-label="Skip forward 10 seconds">+10s</button>
+            <button type="button" id="speed-btn" class="btn btn-control" aria-label="Playback speed 1x">1x</button>
+            <button type="button" id="fullscreen-btn" class="btn btn-control" aria-label="Fullscreen">Fullscreen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/config.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
