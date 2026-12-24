@@ -2,6 +2,11 @@
   command = "npm run build"
   publish = "dist"
 
+# bun.lock uses lockfileVersion 2, and better-sqlite3 13 relies on Bun honouring
+# "gypfile": false. Netlify's default Bun (1.3.12) supports neither.
+[build.environment]
+  BUN_VERSION = "1.5.0"
+
 # Optional: uncomment and replace YOUR-BACKEND-URL if hosting frontend separately on Netlify
 # [[redirects]]
 #   from = "/api/*"
